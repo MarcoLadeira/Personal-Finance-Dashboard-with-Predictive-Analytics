@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36414.22 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Personal Finance DashBoard", "Personal Finance DashBoard\Personal Finance DashBoard.csproj", "{C12E4FDB-C27D-4B43-8751-4F8F6FA60638}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C12E4FDB-C27D-4B43-8751-4F8F6FA60638}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C12E4FDB-C27D-4B43-8751-4F8F6FA60638}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C12E4FDB-C27D-4B43-8751-4F8F6FA60638}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C12E4FDB-C27D-4B43-8751-4F8F6FA60638}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {4BBB2A5C-9AFA-4F3C-A4DB-64A687E61868}
+	EndGlobalSection
+EndGlobal
