@@ -1,4 +1,13 @@
+using Microsoft.EntityFrameworkCore;
+using Personal_Finance_DashBoard.Repository;
+
+
 var builder = WebApplication.CreateBuilder(args);
+
+//Register DbContext with SQL Server
+
+builder.Services.AddDbContext<ApplicationDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();

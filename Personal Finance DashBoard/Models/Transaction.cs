@@ -10,9 +10,12 @@
         public int Status { get; set; }
         public int WalletId {  get; set; }
         public Wallet Wallet { get; set; }
+        
+        public User User { get; set; }
+        public int UserId { get; set; }
         public Transaction() { }
 
-        public Transaction(int id, string name, string description, DateTime createdDate, DateTime updatedDate, int status, int walletId, Wallet wallet)
+        public Transaction(int id, string name, string description, DateTime createdDate, DateTime updatedDate, int status, int walletId, Wallet wallet, User user, int userId)
         {
             Id = id;
             Name = name;
@@ -22,6 +25,8 @@
             Status = status;
             WalletId = walletId;
             Wallet = wallet;
+            User = user;
+            UserId = userId;
         }
     }
 }
