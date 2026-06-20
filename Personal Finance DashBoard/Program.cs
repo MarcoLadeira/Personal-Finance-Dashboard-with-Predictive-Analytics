@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Personal_Finance_DashBoard.Repository;
+using Personal_Finance_DashBoard.Services;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -11,6 +12,10 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+builder.Services.AddScoped<TransactionService>();
+builder.Services.AddScoped<WalletService>();
+builder.Services.AddScoped<UserService>();
+builder.Services.AddScoped<NotificationService>();
 
 var app = builder.Build();
 

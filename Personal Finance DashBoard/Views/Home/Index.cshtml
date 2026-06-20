@@ -1,12 +1,117 @@
-﻿@model 
+@model Personal_Finance_DashBoard.ViewModels.DashboardViewModel
 
 @{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Finance Dashboard";
 }
 
+<section class="py-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+        <div>
+            <p class="text-uppercase text-muted fw-semibold mb-1">Personal finance dashboard</p>
+            <h1 class="display-6 mb-0">Track income, expenses, and net balance</h1>
+        </div>
+        <div class="text-md-end">
+            <p class="text-muted mb-1">Net balance</p>
+            <p class="h3 mb-0">@Model.NetBalance.ToString("C")</p>
+        </div>
+    </div>
 
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="border rounded p-3 h-100">
+                <p class="text-muted mb-1">Total income</p>
+                <p class="h4 text-success mb-0">@Model.TotalIncome.ToString("C")</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="border rounded p-3 h-100">
+                <p class="text-muted mb-1">Total expenses</p>
+                <p class="h4 text-danger mb-0">@Model.TotalExpenses.ToString("C")</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="border rounded p-3 h-100">
+                <p class="text-muted mb-1">Net worth</p>
+                <p class="h4 mb-0">@Model.NetWorth.ToString("C")</p>
+            </div>
+        </div>
+    </div>
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="border rounded p-3 h-100">
+                <h2 class="h5 mb-3">Recent transactions</h2>
+                @if (Model.RecentTransactions.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Description</th>
+                                    <th>Category</th>
+                                    <th>Date</th>
+                                    <th class="text-end">Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var transaction in Model.RecentTransactions)
+                                {
+                                    <tr>
+                                        <td>@transaction.Description</td>
+                                        <td>@transaction.Category</td>
+                                        <td>@transaction.Date.ToShortDateString()</td>
+                                        <td class="text-end">@transaction.Amount.ToString("C")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <p class="text-muted mb-0">No transactions are available yet.</p>
+                }
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="border rounded p-3 mb-4">
+                <h2 class="h5 mb-3">Expenses by category</h2>
+                @if (Model.ExpensesByCategory.Any())
+                {
+                    <ul class="list-group list-group-flush">
+                        @foreach (var category in Model.ExpensesByCategory)
+                        {
+                            <li class="list-group-item d-flex justify-content-between px-0">
+                                <span>@category.Key</span>
+                                <strong>@category.Value.ToString("C")</strong>
+                            </li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <p class="text-muted mb-0">No expense categories are available yet.</p>
+                }
+            </div>
+            <div class="border rounded p-3">
+                <h2 class="h5 mb-3">Income by source</h2>
+                @if (Model.IncomeBySource.Any())
+                {
+                    <ul class="list-group list-group-flush">
+                        @foreach (var source in Model.IncomeBySource)
+                        {
+                            <li class="list-group-item d-flex justify-content-between px-0">
+                                <span>@source.Key</span>
+                                <strong>@source.Value.ToString("C")</strong>
+                            </li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <p class="text-muted mb-0">No income sources are available yet.</p>
+                }
+            </div>
+        </div>
+    </div>
+</section>
